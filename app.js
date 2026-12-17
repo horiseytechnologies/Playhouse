@@ -61,7 +61,7 @@ const paint=()=>{
  if(q.type==='choice'){
   $('#nwInput').innerHTML='<p class="nw-hint">'+q.hint+'</p><div class="nw-options">'+q.choices.map(([name,v])=>'<button type="button" class="nw-option '+(answers[q.key]===v?'chosen':'')+'" data-nw-choice="'+v+'">'+name+'</button>').join('')+'</div>';
  }else{
-  $('#nwInput').innerHTML='<p class="nw-hint">'+q.hint+'</p><label class="nw-label" for="nwValue">'+q.unit+'</label><input id="nwValue" class="field nw-value" type="number" inputmode="decimal" min="'+q.min+'" '+(q.max?'max="'+q.max+'"':'')+'" placeholder="'+q.placeholder+'" value="'+(answers[q.key]??'')+'">';
+  $('#nwInput').innerHTML='<p class="nw-hint">'+q.hint+'</p><label class="nw-label" for="nwValue">'+q.unit+'</label><input id="nwValue" class="field nw-value" type="number" inputmode="decimal" min="'+q.min+'" '+(q.max?' max="'+q.max+'"':'')+' placeholder="'+q.placeholder+'" value="'+(answers[q.key]??'')+'">';
   $('#nwValue').addEventListener('input',()=>{const v=$('#nwValue').value;$('#nwNext').disabled=v===''||!Number.isFinite(Number(v))||Number(v)<q.min||(q.max&&Number(v)>q.max)});
  }
  $('#nwBack').disabled=step===0;
