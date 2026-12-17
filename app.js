@@ -10,7 +10,7 @@ const tools=[
 {id:'eventsnap',name:'EventSnap',icon:'✦',category:'social',tag:'Bring people together',desc:'Make a simple event page with details and an RSVP list.',tint:'#45352e',tone:'#f2bd9e'},
 {id:'randomdraw',name:'RandomDraw',icon:'⚄',category:'social',tag:'Pick a winner',desc:'Enter names and draw a winner fairly at random.',tint:'#34384a',tone:'#bdc9ff'},
 {id:'superpower',name:'What’s My Superpower?',icon:'✧',category:'creative',tag:'Discover yourself',desc:'Answer a few thoughtful questions and uncover the strength you may be underestimating.'},
-{id:'networth',name:'Net Worth Check',icon:'₦',category:'daily',tag:'Money & future',desc:'Answer 15 quick questions to estimate your net worth and see what your money future could look like.'}];
+{id:'networth',name:'Net Worth Check',icon:'₦',category:'daily',tag:'Money & future',desc:'Answer 15 quick questions to estimate your net worth and see what your money future could look like.',tint:'#3c432c',tone:'#d4ef8c'}];
 const $=s=>document.querySelector(s), grid=$('#toolGrid'), modal=$('#modalBackdrop');let filter='all',view='home',toastTimer;
 const saved=()=>JSON.parse(localStorage.getItem('ph_saved')||'[]'),recent=()=>JSON.parse(localStorage.getItem('ph_recent')||'[]');
 function notify(s){$('#toast').textContent=s;$('#toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').classList.remove('show'),2300)}
@@ -48,7 +48,7 @@ const questions=[
 {key:'otherDebt',q:'Do you have any other outstanding debt?',hint:'Credit, unpaid bills or money borrowed from people.',type:'number',min:0,placeholder:'e.g. 0',unit:'₦'},
 {key:'dependents',q:'How many people depend on your income?',hint:'This does not change your net worth. It helps put your cash flow in context.',type:'number',min:0,max:30,placeholder:'e.g. 0',unit:'people'},
 {key:'savingHabit',q:'How much do you usually save or invest monthly?',hint:'Your actual average, not your ideal target.',type:'number',min:0,placeholder:'e.g. 30000',unit:'₦ / month'},
-{key:'growth',q:'How would you describe your approach to investing?',hint:'Used only to show an illustrative future scenario, never a guaranteed return.',type:'choice',choices:[['Careful','4%'],['Balanced','7%'],['Growth-minded','10%']]}
+{key:'growth',q:'How would you describe your approach to investing?',hint:'Used only to show an illustrative future scenario, never a guaranteed return.',type:'choice',choices:[['Careful','0.04'],['Balanced','0.07'],['Growth-minded','0.10']]}
 ];
 const labels={careful:'Careful',balanced:'Balanced',growth:'Growth-minded'};
 let step=0,answers={};
