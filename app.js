@@ -9,7 +9,8 @@ const tools=[
 {id:'storychain',name:'StoryChain',icon:'⌁',category:'creative',tag:'Create together',desc:'Start a story and invite friends to add the next line.',tint:'#45334a',tone:'#e2b4f0'},
 {id:'eventsnap',name:'EventSnap',icon:'✦',category:'social',tag:'Bring people together',desc:'Make a simple event page with details and an RSVP list.',tint:'#45352e',tone:'#f2bd9e'},
 {id:'randomdraw',name:'RandomDraw',icon:'⚄',category:'social',tag:'Pick a winner',desc:'Enter names and draw a winner fairly at random.',tint:'#34384a',tone:'#bdc9ff'},
-{id:'superpower',name:'What’s My Superpower?',icon:'✧',category:'creative',tag:'Discover yourself',desc:'Answer a few thoughtful questions and uncover the strength you may be underestimating.'}];
+{id:'superpower',name:'What’s My Superpower?',icon:'✧',category:'creative',tag:'Discover yourself',desc:'Answer a few thoughtful questions and uncover the strength you may be underestimating.'},
+{id:'networth',name:'Net Worth Check',icon:'₦',category:'daily',tag:'Money & future',desc:'Answer 15 quick questions to estimate your net worth and see what your money future could look like.'}];
 const $=s=>document.querySelector(s), grid=$('#toolGrid'), modal=$('#modalBackdrop');let filter='all',view='home',toastTimer;
 const saved=()=>JSON.parse(localStorage.getItem('ph_saved')||'[]'),recent=()=>JSON.parse(localStorage.getItem('ph_recent')||'[]');
 function notify(s){$('#toast').textContent=s;$('#toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').classList.remove('show'),2300)}
@@ -17,6 +18,7 @@ function render(){let q=$('#searchInput').value.toLowerCase();let list=tools.fil
 function openTool(id){let t=tools.find(x=>x.id===id);if(!t)return;let r=[id,...recent().filter(x=>x!==id)].slice(0,8);localStorage.setItem('ph_recent',JSON.stringify(r));$('#modalCategory').textContent=t.tag.toUpperCase();$('#modalTitle').textContent=t.name;$('#modalBody').innerHTML=renderTool(id);modal.classList.add('show');bindTool(id)}
 function renderTool(id){const input=(label,ph,type='text')=>`<label>${label}</label><input class="field" id="f_${id}" type="${type}" placeholder="${ph}">`;const area=(label,ph)=>`<label>${label}</label><textarea id="f_${id}" placeholder="${ph}"></textarea>`;const btn=(txt='Save')=>`<button class="primary" id="do_${id}">${txt}</button>`;const note='<p class="small-note">This first version saves data in this browser on this device. Shared links and cross-device accounts can be added with a database in the next stage.</p>';
 switch(id){
+case'networth':return `<div class="nw-intro"><div class="nw-kicker">THE MONEY MIRROR</div><p>15 quick questions. Get a playful snapshot of what you own, what you owe and what your future could look like.</p><div class="nw-progress"><span id="nwProgress"></span></div><div class="nw-step" id="nwStep">QUESTION 1 OF 15</div><h3 id="nwQuestion" class="nw-question"></h3><div id="nwInput" class="nw-input"></div><div class="nw-controls"><button class="secondary" id="nwBack" disabled>Back</button><button class="primary" id="nwNext" disabled>Continue →</button></div><p class="small-note">This is an estimate based only on your answers, not a credit report or professional valuation. Your answers stay in this browser.</p></div>`;
 case'superpower':return `<div class="power-intro"><p>Six quick questions. Choose what feels most like you. There are no wrong answers.</p><div class="power-progress"><span id="powerProgress"></span></div><div class="power-step" id="powerStep">QUESTION 1 OF 6</div><h3 class="power-question" id="powerQuestion"></h3><div class="power-choices" id="powerChoices"></div><div class="power-controls"><button class="secondary" id="powerBack" disabled>Back</button><button class="primary" id="powerNext" disabled>Continue →</button></div><p class="small-note">Your answers stay in this browser. This is a reflective self-discovery exercise, not a psychological assessment.</p></div>`;
 case'linkvault':return input('Link title','e.g. Design inspiration')+input('URL','https://example.com','url')+input('Collection','Work, ideas, reading...')+btn('Save link')+`<div id="out_${id}"></div>`+note;
 case'splitmate':return input('Total bill (₦)','e.g. 25000','number')+input('Number of people','e.g. 4','number')+btn('Split the bill')+`<div id="out_${id}"></div>`;
@@ -30,6 +32,70 @@ case'eventsnap':return input('Event name','A little get-together')+input('Date',
 case'randomdraw':return '<label>Names (one per line)</label><textarea id="f_randomdraw" placeholder="Ada\nTunde\nMariam"></textarea>'+btn('Draw a winner')+`<div id="out_${id}"></div>`;
 }return''}
 function bindTool(id){const el=s=>document.querySelector(s);const val=()=>el('#f_'+id)?.value.trim()||'';
+if(id==='networth'){
+const questions=[
+{key:'age',q:'How old are you?',hint:'Age helps frame the long-term projection.',type:'number',min:16,max:100,placeholder:'e.g. 25',unit:'years'},
+{key:'income',q:'What is your average monthly income?',hint:'Include salary, business income and regular side income.',type:'number',min:0,placeholder:'e.g. 250000',unit:'₦ / month'},
+{key:'spending',q:'Roughly how much do you spend each month?',hint:'Include bills, food, transport and lifestyle spending.',type:'number',min:0,placeholder:'e.g. 180000',unit:'₦ / month'},
+{key:'cash',q:'How much cash do you currently have?',hint:'Cash in your wallet or kept outside bank accounts.',type:'number',min:0,placeholder:'e.g. 20000',unit:'₦'},
+{key:'savings',q:'How much do you have in savings?',hint:'Bank savings, fixed deposits and emergency funds.',type:'number',min:0,placeholder:'e.g. 350000',unit:'₦'},
+{key:'investments',q:'What is the current value of your investments?',hint:'Shares, funds, crypto and other investments. Use what they are worth today.',type:'number',min:0,placeholder:'e.g. 150000',unit:'₦'},
+{key:'property',q:'What is the estimated value of property you own?',hint:'Land, house or other real estate. Enter 0 if none.',type:'number',min:0,placeholder:'e.g. 0',unit:'₦'},
+{key:'vehicle',q:'What could you sell your vehicle or major equipment for today?',hint:'Use resale value, not what you originally paid.',type:'number',min:0,placeholder:'e.g. 1200000',unit:'₦'},
+{key:'business',q:'What is the estimated value of your business ownership?',hint:'A cautious estimate of your share of a business, after business debts.',type:'number',min:0,placeholder:'e.g. 0',unit:'₦'},
+{key:'valuables',q:'What are your other valuable possessions worth?',hint:'Electronics, art, jewellery and equipment. Estimate resale value.',type:'number',min:0,placeholder:'e.g. 250000',unit:'₦'},
+{key:'loans',q:'How much do you still owe on loans?',hint:'Outstanding personal, student, vehicle or mortgage loans.',type:'number',min:0,placeholder:'e.g. 100000',unit:'₦'},
+{key:'otherDebt',q:'Do you have any other outstanding debt?',hint:'Credit, unpaid bills or money borrowed from people.',type:'number',min:0,placeholder:'e.g. 0',unit:'₦'},
+{key:'dependents',q:'How many people depend on your income?',hint:'This does not change your net worth. It helps put your cash flow in context.',type:'number',min:0,max:30,placeholder:'e.g. 0',unit:'people'},
+{key:'savingHabit',q:'How much do you usually save or invest monthly?',hint:'Your actual average, not your ideal target.',type:'number',min:0,placeholder:'e.g. 30000',unit:'₦ / month'},
+{key:'growth',q:'How would you describe your approach to investing?',hint:'Used only to show an illustrative future scenario, never a guaranteed return.',type:'choice',choices:[['Careful','4%'],['Balanced','7%'],['Growth-minded','10%']]}
+];
+const labels={careful:'Careful',balanced:'Balanced',growth:'Growth-minded'};
+let step=0,answers={};
+const money=n=>'₦'+Math.round(n||0).toLocaleString('en-NG');
+const paint=()=>{
+ const q=questions[step];
+ $('#nwStep').textContent='QUESTION '+(step+1)+' OF 15';
+ $('#nwQuestion').textContent=q.q;
+ $('#nwProgress').style.width=((step+1)/15*100)+'%';
+ if(q.type==='choice'){
+  $('#nwInput').innerHTML='<p class="nw-hint">'+q.hint+'</p><div class="nw-options">'+q.choices.map(([name,v])=>'<button type="button" class="nw-option '+(answers[q.key]===v?'chosen':'')+'" data-nw-choice="'+v+'">'+name+'</button>').join('')+'</div>';
+ }else{
+  $('#nwInput').innerHTML='<p class="nw-hint">'+q.hint+'</p><label class="nw-label" for="nwValue">'+q.unit+'</label><input id="nwValue" class="field nw-value" type="number" inputmode="decimal" min="'+q.min+'" '+(q.max?'max="'+q.max+'"':'')+'" placeholder="'+q.placeholder+'" value="'+(answers[q.key]??'')+'">';
+  $('#nwValue').addEventListener('input',()=>{const v=$('#nwValue').value;$('#nwNext').disabled=v===''||!Number.isFinite(Number(v))||Number(v)<q.min||(q.max&&Number(v)>q.max)});
+ }
+ $('#nwBack').disabled=step===0;
+ $('#nwNext').disabled=answers[q.key]===undefined;
+ $('#nwNext').textContent=step===14?'Show my money dashboard ↗':'Continue →';
+};
+$('#nwInput').addEventListener('click',e=>{const b=e.target.closest('[data-nw-choice]');if(!b)return;answers[questions[step].key]=b.dataset.nwChoice;paint()});
+$('#nwBack').onclick=()=>{if(step>0){const q=questions[step];if(q.type!=='choice'&&$('#nwValue'))answers[q.key]=$('#nwValue').value;step--;paint()}};
+$('#nwNext').onclick=()=>{
+ const q=questions[step];
+ if(q.type!=='choice'){const v=$('#nwValue').value;if(v===''||Number(v)<q.min||(q.max&&Number(v)>q.max)){notify('Enter a valid answer first.');return}answers[q.key]=Number(v)}
+ if(step<14){step++;paint();return}
+ showDashboard();
+};
+function showDashboard(){
+ const assets=['cash','savings','investments','property','vehicle','business','valuables'].reduce((s,k)=>s+(+answers[k]||0),0);
+ const debts=(+answers.loans||0)+(+answers.otherDebt||0);
+ const net=assets-debts,monthlySurplus=(+answers.income||0)-(+answers.spending||0);
+ const monthlySave=Math.max(0,Math.min(+answers.savingHabit||0,Math.max(0,monthlySurplus)));
+ const rate=Number(answers.growth||'0.07'),years=[0,1,3,5,10,20];
+ const projected=years.map(y=>({year:y,value:net*Math.pow(1+rate,y)+monthlySave*12*(y?((Math.pow(1+rate,y)-1)/rate):0)}));
+ const max=Math.max(1,assets,debts);
+ const bars='<div class="nw-bar-row"><span>What you own</span><div class="nw-bar"><i style="width:'+Math.max(0,assets/max*100)+'%"></i></div><b>'+money(assets)+'</b></div><div class="nw-bar-row debt"><span>What you owe</span><div class="nw-bar"><i style="width:'+Math.max(0,debts/max*100)+'%"></i></div><b>'+money(debts)+'</b></div>';
+ const pts=projected.map((p,i)=>({x:28+i*64,y:130-(Math.max(0,p.value)/Math.max(1,...projected.map(z=>Math.max(0,z.value))))*100}));
+ const line=pts.map((p,i)=>(i?'L':'M')+p.x+' '+p.y).join(' ');
+ const chart='<svg viewBox="0 0 360 160" role="img" aria-label="Illustrative net worth projection over twenty years"><path d="M28 130 H340" stroke="currentColor" opacity=".2" fill="none"/><path d="'+line+'" fill="none" stroke="#c9f36a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'+pts.map((p,i)=>'<circle cx="'+p.x+'" cy="'+p.y+'" r="4" fill="#c9f36a"><title>'+projected[i].year+' years: '+money(projected[i].value)+'</title></circle>').join('')+years.map((y,i)=>'<text x="'+pts[i].x+'" y="151" text-anchor="middle" fill="currentColor" opacity=".65" font-size="9">'+(y===0?'Now':y+'y')+'</text>').join('')+'</svg>';
+ const outlook=monthlySurplus<0?'Your monthly spending is currently above your income. The projection assumes you first close that gap.':monthlySave===0?'You have not entered a regular monthly saving amount, so the projection shows your current position growing without new contributions.':'Your projection assumes you keep adding '+money(monthlySave)+' each month.';
+ localStorage.setItem('ph_networth_latest',JSON.stringify({answers,assets,debts,net,projected,created:new Date().toISOString()}));
+ $('#modalBody').innerHTML='<div class="nw-dashboard"><div class="nw-result-hero"><div class="nw-kicker">YOUR ESTIMATED NET WORTH</div><strong class="nw-total">'+(net<0?'-':'')+money(Math.abs(net))+'</strong><span>'+(net>=0?'You own more than you owe.':'Your debts currently exceed your assets.')+'</span><div class="nw-badge">THE '+(net<0?'REBUILD':'MONEY IN MOTION')+' ERA ✦</div></div><div class="nw-metrics"><div><small>ASSETS</small><b>'+money(assets)+'</b></div><div><small>LIABILITIES</small><b>'+money(debts)+'</b></div><div><small>MONTHLY SURPLUS</small><b>'+money(monthlySurplus)+'</b></div></div><section class="nw-panel"><h3>Your money snapshot</h3>'+bars+'</section><section class="nw-panel"><div class="nw-chart-head"><h3>How your net worth could grow</h3><span>20-year view</span></div>'+chart+'<p class="nw-hint">'+outlook+'</p><div class="nw-projection-list">'+projected.filter(p=>[5,10,20].includes(p.year)).map(p=>'<div><span>In '+p.year+' years</span><b>'+money(p.value)+'</b></div>').join('')+'</div></section><div class="nw-disclaimer">For fun and personal reflection. Future figures are hypothetical, assume a steady '+(rate*100).toFixed(0)+'% annual return and consistent contributions, and exclude inflation, taxes, fees and unexpected changes. Not a promise or financial advice.</div><div class="nw-actions"><button class="secondary" id="nwRetake">Retake the 15 questions</button><button class="primary" id="nwClose">Done</button></div></div>';
+ $('#nwRetake').onclick=()=>{step=0;answers={};$('#modalBody').innerHTML=renderTool('networth');bindTool('networth')};
+ $('#nwClose').onclick=()=>modal.classList.remove('show');
+}
+paint();return;
+}
 if(id==='superpower'){const questions=[
 {q:'When a group is stuck, what do you naturally do?',a:[['I find a way forward','initiative'],['I help everyone understand each other','empathy'],['I notice what others have missed','insight'],['I bring a fresh possibility','creativity']]},
 {q:'What do people most often come to you for?',a:[['A practical solution','initiative'],['A listening ear','empathy'],['A clear perspective','insight'],['A new idea','creativity']]},
