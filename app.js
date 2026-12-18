@@ -127,7 +127,40 @@ let key='ph_'+id,arr=JSON.parse(localStorage.getItem(key)||'[]');data={fields,cr
 let message={linkvault:'Link saved to your vault.',confessions:'Your message box is ready on this device.',habitgarden:'A new habit has been planted.',quickpoll:'Your poll has been created on this device.',letterbox:'Your letter has been sealed.',pricecheck:'Price recorded.',storychain:'Your story has begun.',eventsnap:'Your event has been created.'}[id];out.innerHTML=`<div class="result-box">✓ ${message}<br><span style="color:#a4a9b3">${esc(fields[0])}</span></div>`;notify(message);
 });}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-grid.addEventListener('click',e=>{let s=e.target.closest('[data-save]');if(s){let id=s.dataset.save,a=saved();a=a.includes(id)?a.filter(x=>x!==id):[...a,id];localStorage.setItem('ph_saved',JSON.stringify(a));render();const initialTool=new URLSearchParams(location.search).get('tool');if(initialTool)openTool(initialTool);notify(a.includes(id)?'Added to saved tools.':'Removed from saved tools.')}let o=e.target.closest('[data-open]');if(o)openTool(o.dataset.open)});
+grid.addEventListener('click',e=>{let s=e.target.closest('[data-save]');if(s){let id=s.dataset.save,a=saved();a=a.includes(id)?a.filter(x=>x!==id):[...a,id];localStorage.setItem('ph_saved',JSON.stringify(a));
+/* Playhouse Services: service catalogue and request briefs */
+const serviceGrid=$('#serviceGrid'), serviceSearch=$('#serviceSearch');
+function renderServices(){
+ if(!serviceGrid)return;
+ const q=(serviceSearch?.value||'').toLowerCase();
+ const list=(window.PLAYHOUSE_SERVICES||[]).filter(s=>(s.name+' '+s.desc+' '+s.category).toLowerCase().includes(q));
+ serviceGrid.innerHTML=list.map(s=>`<article class="service-card"><div class="service-card-top"><span class="service-icon">${esc(s.icon)}</span><span class="service-category">${esc(s.category)}</span></div><h3>${esc(s.name)}</h3><p>${esc(s.desc)}</p><div class="service-card-bottom"><span>Request a quote</span><button class="service-open" data-service="${esc(s.id)}">Get started ↗</button></div></article>`).join('');
+}
+function openService(id){
+ const s=(window.PLAYHOUSE_SERVICES||[]).find(x=>x.id===id);if(!s)return;
+ const route=new URL(location.href);route.searchParams.set('service',id);history.replaceState({},'',route);
+ $('#modalCategory').textContent='PLAYHOUSE SERVICES · '+s.category.toUpperCase();
+ $('#modalTitle').textContent=s.name;
+ $('#modalShare').hidden=true;
+ $('#modalBody').innerHTML=`<div class="service-order"><div class="service-deliverable"><small>WHAT YOU’LL RECEIVE</small><p>${esc(s.deliverable)}</p></div><p class="service-lead">${esc(s.desc)}</p><label for="serviceName">Your name</label><input class="field" id="serviceName" placeholder="How should we address you?"><label for="serviceContact">WhatsApp number or email</label><input class="field" id="serviceContact" placeholder="Where can we reach you?"><label for="serviceBrief">Tell us what you need</label><textarea id="serviceBrief" placeholder="Share the details, wording, style, size, audience or materials you already have."></textarea><label for="serviceDeadline">When do you need it? (optional)</label><input class="field" id="serviceDeadline" placeholder="e.g. Friday, 12 January"><button class="primary" id="createServiceRequest">Prepare my request ↗</button><p class="small-note">This creates a request brief for you to review and send. No payment is taken here, and a request is not confirmed until Playhouse responds.</p><div id="serviceRequestResult"></div></div>`;
+ modal.classList.add('show');
+ $('#createServiceRequest').onclick=async()=>{
+  const name=$('#serviceName').value.trim(),contact=$('#serviceContact').value.trim(),brief=$('#serviceBrief').value.trim(),deadline=$('#serviceDeadline').value.trim();
+  if(!name||!contact||!brief){notify('Add your name, contact and a short brief.');return;}
+  const request={service:s.name,name,contact,brief,deadline,created:new Date().toISOString(),status:'Draft request'};
+  const requests=JSON.parse(localStorage.getItem('ph_service_requests')||'[]');requests.unshift(request);localStorage.setItem('ph_service_requests',JSON.stringify(requests));
+  const message=['PLAYHOUSE SERVICE REQUEST', 'Service: '+s.name,'Name: '+name,'Contact: '+contact,'Brief: '+brief,'Deadline: '+(deadline||'Flexible'),'Expected deliverable: '+s.deliverable].join('\n');
+  $('#serviceRequestResult').innerHTML='<div class="result-box"><b>Your request brief is ready.</b><br>It has also been saved in this browser. Copy it and send it to the Playhouse team to discuss availability and pricing.<button class="secondary" id="copyServiceRequest" style="margin-top:12px">Copy request</button></div>';
+  $('#copyServiceRequest').onclick=async()=>{try{await navigator.clipboard.writeText(message);notify('Request copied.')}catch(e){notify('Copy is unavailable on this browser.')}};
+ };
+}
+serviceGrid?.addEventListener('click',e=>{const b=e.target.closest('[data-service]');if(b)openService(b.dataset.service)});
+serviceSearch?.addEventListener('input',renderServices);
+document.querySelector('[data-services-nav]')?.addEventListener('click',()=>{document.querySelectorAll('.nav-item').forEach(x=>x.classList.remove('active'));document.querySelector('[data-services-nav]').classList.add('active');$('#crumb').textContent='Services';$('#sidebar').classList.remove('open');$('#servicesSection').scrollIntoView({behavior:'smooth'});});
+renderServices();
+const initialService=new URLSearchParams(location.search).get('service');if(initialService)openService(initialService);
+
+render();const initialTool=new URLSearchParams(location.search).get('tool');if(initialTool)openTool(initialTool);notify(a.includes(id)?'Added to saved tools.':'Removed from saved tools.')}let o=e.target.closest('[data-open]');if(o)openTool(o.dataset.open)});
 document.querySelectorAll('.filter').forEach(b=>b.onclick=()=>{filter=b.dataset.filter;view='home';document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.nav-item').forEach(x=>x.classList.remove('active'));render()});
 document.querySelectorAll('.nav-item').forEach(b=>b.onclick=()=>{if(b.dataset.category){filter=b.dataset.category;view='home';document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x.dataset.filter===filter))}else{view=b.dataset.view;filter='all';document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x.dataset.filter==='all'))}document.querySelectorAll('.nav-item').forEach(x=>x.classList.toggle('active',x===b));$('#crumb').textContent=b.textContent.trim();$('#sidebar').classList.remove('open');render()});
 $('#searchInput').addEventListener('input',render);$('#searchFocus').onclick=()=>$('#searchInput').focus();$('#menuBtn').onclick=()=>$('#sidebar').classList.toggle('open');$('#modalClose').onclick=()=>{modal.classList.remove('show');$('#modalShare').hidden=true};
