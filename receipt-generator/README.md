@@ -1,5 +1,5 @@
 # Receipt Generator
 
-This application has a reserved location inside Playhouse. Its existing source has not yet been migrated because the original Receipt Generator files were not located in the connected Library search.
+Migrated from the original `horiseytechnologies/receipt-studio` repository into Playhouse. The original HTML, CSS and JavaScript are preserved in this folder. The application is separately addressable at `/receipt-generator/`.
 
-Keep this application independent from Pressroom and Persona Runner. The Playhouse Supabase project has a dedicated `receipt-assets` bucket reserved for its assets.
+The Playhouse Supabase project includes a dedicated `receipt-assets` bucket. This migration preserves the original local-only behaviour; persistent asset upload and any shared data features remain separate work.
