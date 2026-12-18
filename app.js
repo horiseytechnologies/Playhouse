@@ -156,7 +156,7 @@ function openService(id){
 }
 serviceGrid?.addEventListener('click',e=>{const b=e.target.closest('[data-service]');if(b)openService(b.dataset.service)});
 serviceSearch?.addEventListener('input',renderServices);
-$('#servicesCta')?.addEventListener('click',()=>{const section=$('#servicesSection');if(!section)return;document.querySelectorAll('.nav-item').forEach(x=>x.classList.remove('active'));const nav=document.querySelector('[data-services-nav]');nav?.classList.add('active');$('#crumb').textContent='Services';const top=section.getBoundingClientRect().top+window.scrollY-18;window.scrollTo({top,behavior:'smooth'});history.replaceState({},'',location.pathname+location.search+'#servicesSection');});
+if(!section)return;document.querySelectorAll('.nav-item').forEach(x=>x.classList.remove('active'));const nav=document.querySelector('[data-services-nav]');nav?.classList.add('active');$('#crumb').textContent='Services';const top=section.getBoundingClientRect().top+window.scrollY-18;window.scrollTo({top,behavior:'smooth'});history.replaceState({},'',location.pathname+location.search+'#servicesSection');});
 document.querySelector('[data-services-nav]')?.addEventListener('click',()=>{document.querySelectorAll('.nav-item').forEach(x=>x.classList.remove('active'));document.querySelector('[data-services-nav]').classList.add('active');$('#crumb').textContent='Services';$('#sidebar').classList.remove('open');$('#servicesSection').scrollIntoView({behavior:'smooth'});});
 renderServices();
 const initialService=new URLSearchParams(location.search).get('service');if(initialService)openService(initialService);
