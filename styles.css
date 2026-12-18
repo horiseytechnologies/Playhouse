@@ -37,3 +37,11 @@
 @media(max-width:1000px){.service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:680px){.services-section{margin-top:48px}.services-section .section-head{display:block}.services-intro{margin-top:10px}.service-grid{grid-template-columns:1fr 1fr;gap:9px}.service-card{min-height:205px;padding:12px}.service-card h3{font-size:12px}.service-card p{font-size:10px}.service-card-bottom{align-items:flex-end;flex-direction:column;gap:4px}.service-card-bottom>span{align-self:flex-start}}
 @media(max-width:390px){.service-grid{grid-template-columns:1fr}.service-card{min-height:160px}.service-card-bottom{align-items:center;flex-direction:row}}
+
+.services-cta{width:100%;max-width:850px;margin:-35px auto 0;padding:13px 16px;border:1px solid #3d4930;border-radius:12px;background:linear-gradient(110deg,#20271b,#191b20);display:flex;align-items:center;gap:12px;text-align:left;color:#eef4e4}
+.services-cta>span:first-child{width:35px;height:35px;border-radius:10px;background:#344226;color:#d1f58a;display:grid;place-items:center;font-size:18px}
+.services-cta>span:nth-child(2){display:grid;gap:3px}
+.services-cta b{font-size:12px}.services-cta small{font-size:10px;color:#a5ad9a}
+.services-cta-arrow{margin-left:auto;color:#d1f58a;font-size:18px}
+.services-cta:hover{border-color:#a4c86a;transform:translateY(-1px)}
+@media(max-width:680px){.services-cta{margin:-26px auto 0;padding:12px}}
