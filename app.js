@@ -156,6 +156,7 @@ function openService(id){
 }
 serviceGrid?.addEventListener('click',e=>{const b=e.target.closest('[data-service]');if(b)openService(b.dataset.service)});
 serviceSearch?.addEventListener('input',renderServices);
+$('#servicesCta')?.addEventListener('click',()=>$('#servicesSection').scrollIntoView({behavior:'smooth'}));
 document.querySelector('[data-services-nav]')?.addEventListener('click',()=>{document.querySelectorAll('.nav-item').forEach(x=>x.classList.remove('active'));document.querySelector('[data-services-nav]').classList.add('active');$('#crumb').textContent='Services';$('#sidebar').classList.remove('open');$('#servicesSection').scrollIntoView({behavior:'smooth'});});
 renderServices();
 const initialService=new URLSearchParams(location.search).get('service');if(initialService)openService(initialService);
