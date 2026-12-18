@@ -1,21 +1,22 @@
 # Playhouse
 
-A mobile-first collection of ten small everyday tools.
+Playhouse is a hub for independent mini-applications. Each product keeps its own folder, interface, and route while sharing one deployment and one dedicated Supabase project.
 
-## Included
-- LinkVault
-- SplitMate
-- Confession Box
-- Habit Garden
-- QuickPoll
-- LetterBox
-- PriceCheck NG
-- StoryChain
-- EventSnap
-- RandomDraw
+## Applications
+- `persona-runner/` — personality discovery and character catalogue.
+- `pressroom/` — multi-page catalogue, lookbook, portfolio and publication studio.
+- `receipt-generator/` — reserved application folder; source migration is pending.
+- Root application — the original collection of everyday tools.
 
-## Run
-This is a static HTML/CSS/JavaScript app. Open `index.html` in a browser or deploy the repository to Vercel with no build command and the repository root as the output directory.
+## Supabase
+Project: `playhouse` (region: `eu-west-2`).
 
-## Prototype data
-Saved items and tool entries currently use browser localStorage. They are local to the browser/device and are not shared between users. Shared links, accounts, realtime polls, anonymous submissions, and cross-device sync require a backend and security rules before public launch.
+Dedicated public asset buckets:
+- `persona-assets` — WebP character illustrations, 1 MB per-file limit.
+- `pressroom-assets` — images and PDFs, 20 MB per-file limit.
+- `receipt-assets` — receipt logos and image assets, 10 MB per-file limit.
+
+The applications are kept separate in code. Their storage is separated by bucket. No ResearchDesk data or storage is used by Playhouse.
+
+## Deployment
+Static HTML, CSS and JavaScript. Deploy the repository root to Vercel with no build command.
