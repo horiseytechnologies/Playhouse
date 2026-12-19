@@ -17,6 +17,7 @@ window.PLAYHOUSE_UI_ASSETS = Object.freeze({
     superpower: "assets/icons/tools/superpower.svg",
     pressroom: "assets/icons/tools/pressroom.svg",
     "receipt-generator": "assets/icons/tools/receipt-generator.svg",
-    networth: "assets/icons/tools/networth.svg"
+    networth: "assets/icons/tools/networth.svg",
+    reymas: "assets/icons/tools/reymas.svg"
   })
 });
