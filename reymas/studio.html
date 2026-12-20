@@ -43,6 +43,6 @@ document.getElementById('save').addEventListener('click',()=>{localStorage.setIt
 document.getElementById('reset').addEventListener('click',()=>{if(!confirm('Reset all Reymas website edits in this browser?'))return;localStorage.removeItem('reymas_site_draft');fields.forEach(el=>el.value=defaults[el.dataset.key]);preview();status.textContent='Draft reset to the original website content.'});
 document.getElementById('desktop').addEventListener('click',()=>document.getElementById('previewWrap').classList.remove('mobile'));
 document.getElementById('mobile').addEventListener('click',()=>document.getElementById('previewWrap').classList.add('mobile'));
-load();frame.addEventListener('load',()=>{try{frame.contentWindow.location.reload()}catch(e){}});
+load();
 </script>
 </body></html>
