@@ -1,20 +1,17 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#211b32"><title>Abraka Life · A Nigerian life simulator</title><link rel="stylesheet" href="style.css"></head>
-<body><main class="game">
-<header class="hud">
-  <div class="identity"><div class="portrait">👨🏾‍🎓</div><div><b id="playerName">Austin</b><small>ABRAKA RESIDENT · DAY 01</small><div class="energy"><span id="energyBar"></span></div></div></div>
-  <div class="wallet"><span>🪙</span><b id="cash">₦12,500</b></div>
-  <button class="round" id="phoneBtn" aria-label="Phone">📱</button>
-  <button class="round" id="mapBtn" aria-label="Map">🗺️</button>
-</header>
-<div class="world-wrap"><canvas id="world" aria-label="Abraka Life isometric world"></canvas>
-  <div class="location-pill" id="locationPill">📍 Abraka · Main Street</div>
-  <div class="mission"><div class="mission-kicker">YOUR FIRST DAY <span>●</span></div><b id="missionTitle">Find your feet</b><p id="missionText">Explore Abraka and visit the places around you.</p></div>
-  <div class="joystick" id="joystick"><div class="stick" id="stick"></div></div>
-  <button class="interact" id="interactBtn">Interact <span>↗</span></button>
-  <div class="hint" id="hint">Move with the joystick or arrow keys</div>
-</div>
-<nav class="bottom"><button class="active" data-tab="world">🌍<small>World</small></button><button data-tab="bag">🎒<small>Bag</small></button><button data-tab="people">👥<small>People</small></button><button data-tab="profile">👤<small>Profile</small></button></nav>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#17251f"><title>Abraka Life</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<main class="shell">
+<header class="topbar"><a class="brand" href="../"><span class="brand-mark">A</span><span>ABRAKA <b>LIFE</b><small>AN OPEN NIGERIAN WORLD</small></span></a><div class="status"><span class="day">DAY 01</span><span class="cash">₦ <b id="cash">12,500</b></span><span class="stat">❤ <b id="health">100</b></span><span class="stat">⚡ <b id="energy">82</b></span></div><button class="icon-btn" id="menuBtn" aria-label="Open menu">☰</button></header>
+<section class="stage"><canvas id="game" aria-label="Top-down 2D Abraka Life game world"></canvas>
+<div class="location"><i></i><span id="locationName">DELTA STATE · ABRAKA</span></div>
+<div class="objective"><small>YOUR FIRST DAY <b>● ACTIVE</b></small><strong id="questTitle">Get familiar with Abraka</strong><p id="questText">Explore the campus neighbourhood. Find the people and places that make it home.</p><div class="quest-progress"><span id="questProgress"></span></div></div>
+<div class="world-label" id="worldLabel">PHYSICAL WORLD</div>
+<div class="controls"><div class="pad" id="pad"><div class="nub" id="nub"></div></div><div class="control-actions"><button id="spiritBtn" class="action-btn spirit">✧ <span>SPIRIT</span></button><button id="interactBtn" class="action-btn interact">✦ <span>INTERACT</span></button></div></div>
+<div class="toast" id="toast"></div><div class="mini-hint">WASD / ARROWS TO MOVE · E TO INTERACT</div>
+</section>
+<footer class="dock"><button class="selected" data-panel="map">⌖<small>WORLD</small></button><button data-panel="inventory">▣<small>INVENTORY</small></button><button data-panel="people">♧<small>PEOPLE</small></button><button data-panel="character">◉<small>CHARACTER</small></button><button data-panel="journal">▤<small>JOURNAL</small></button></footer>
 </main>
-<section class="panel hidden" id="panel"><div class="panel-card"><button class="close" id="closePanel">×</button><div class="panel-art" id="panelArt">🏪</div><div class="panel-kicker" id="panelKicker">LOCATION</div><h2 id="panelTitle">Main Street</h2><p id="panelText"></p><div id="panelActions" class="actions"></div></div></section>
-<script src="game.js"></script></body></html>
+<div class="overlay" id="overlay"><section class="dialog"><button class="x" id="closeBtn">×</button><div class="dialog-tag" id="dialogTag">LOCATION</div><h2 id="dialogTitle">Abraka</h2><p id="dialogText"></p><div id="dialogBody"></div><div class="dialog-actions" id="dialogActions"></div></section></div>
+<script src="js/config.js"></script><script src="js/characters.js"></script><script src="js/world.js"></script><script src="js/ui.js"></script><script src="js/game.js"></script>
+</body></html>
