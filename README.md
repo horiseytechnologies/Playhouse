@@ -1,39 +1,22 @@
-# Playhouse
+# Abraka Life prototype
 
-Playhouse is a collection of independent mini-applications under one home. Each product keeps its own interface and route while sharing one deployment and one dedicated Supabase project.
+A browser-playable 2D top-down prototype built with HTML, CSS and JavaScript. No 3D rendering, 3D models or external game engine.
 
-## Applications
+## Structure
+- index.html: game shell and interface.
+- style.css: responsive UI and touch controls.
+- js/config.js: editable world data, map locations, NPCs, inventory and player appearance.
+- js/characters.js: procedural 2D player, NPC and zombie sprite drawing.
+- js/world.js: tile map, roads, buildings, vegetation and world rendering.
+- js/ui.js: reusable modal and toast interface.
+- js/game.js: movement, camera, interactions, world switching and prototype state.
 
-- `persona-runner/` — personality discovery and character catalogue.
-- `pressroom/` — multi-page catalogue, lookbook, portfolio and publication studio.
-- `receipt-generator/` — receipt creation studio.
-- Root application — everyday tools, creative utilities and social experiences.
+## Controls
+Desktop: WASD or arrow keys; E to interact. Mobile: on-screen directional pad; Interact button. Spirit button toggles Spirit World presentation.
 
-## Project structure
+## Current playable slice
+One small Delta State / Abraka campus neighbourhood, procedural character sprites, campus gate, library, hostel, buka, market and community square, basic interactions, energy, health, money, inventory, journal and first exploration objective. Spirit World visual mode and placeholder hostile entity.
 
-- `config/assets.js` — central map of replaceable visual assets.
-- `config/theme.css` — central visual tokens for the Playhouse home screen.
-- `assets/icons/tools/` — replaceable SVG icons used by the home-screen tool cards.
-- `assets/` — shared brand assets, backgrounds and illustrations.
-- `persona-runner/images/` — Persona Runner welcome illustration.
-- `persona-runner/js/config.js` — Persona Runner image delivery and Supabase bucket settings.
+Multiplayer, accounts, persistent saves, asset ownership, full combat and external payments are not implemented.
 
-## Asset management
-
-Small, shared interface assets belong in GitHub under `assets/`. Replace an existing file using the same filename to update it without changing application code. See [Asset Management](docs/ASSET-MANAGEMENT.md) for the exact workflow.
-
-Persona Runner's generated character illustrations belong in Supabase Storage, not GitHub. Upload them to the public `persona-assets` bucket under the `characters/` folder, using the catalogue ID as the filename, for example `PR-00001.webp`.
-
-## Supabase
-
-Project: `playhouse` (region: `eu-west-2`).
-
-- `persona-assets` — public WebP character illustrations; 1 MB per-file limit.
-- `pressroom-assets` — reserved for publication assets; 20 MB per-file limit. The current Pressroom upload flow still uses browser-local files.
-- `receipt-assets` — reserved for receipt logos and image assets; 10 MB per-file limit. The current receipt builder does not yet upload assets to this bucket.
-
-No ResearchDesk data or storage is used by Playhouse.
-
-## Deployment
-
-Static HTML, CSS and JavaScript. Deploy the repository root to Vercel with no build command.
+Edit js/config.js to change locations, NPCs, inventory and player appearance. Edit js/world.js and js/characters.js to change the visual assets. Systems are separated for replacement and expansion.

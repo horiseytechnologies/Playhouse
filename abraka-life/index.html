@@ -1,17 +1,18 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#17251f"><title>Abraka Life</title><link rel="stylesheet" href="style.css"></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#17251f"><title>Abraka Life | A Nigerian World</title><link rel="stylesheet" href="style.css"></head>
 <body>
-<main class="shell">
-<header class="topbar"><a class="brand" href="../"><span class="brand-mark">A</span><span>ABRAKA <b>LIFE</b><small>AN OPEN NIGERIAN WORLD</small></span></a><div class="status"><span class="day">DAY 01</span><span class="cash">₦ <b id="cash">12,500</b></span><span class="stat">❤ <b id="health">100</b></span><span class="stat">⚡ <b id="energy">82</b></span></div><button class="icon-btn" id="menuBtn" aria-label="Open menu">☰</button></header>
-<section class="stage"><canvas id="game" aria-label="Top-down 2D Abraka Life game world"></canvas>
-<div class="location"><i></i><span id="locationName">DELTA STATE · ABRAKA</span></div>
-<div class="objective"><small>YOUR FIRST DAY <b>● ACTIVE</b></small><strong id="questTitle">Get familiar with Abraka</strong><p id="questText">Explore the campus neighbourhood. Find the people and places that make it home.</p><div class="quest-progress"><span id="questProgress"></span></div></div>
-<div class="world-label" id="worldLabel">PHYSICAL WORLD</div>
-<div class="controls"><div class="pad" id="pad"><div class="nub" id="nub"></div></div><div class="control-actions"><button id="spiritBtn" class="action-btn spirit">✧ <span>SPIRIT</span></button><button id="interactBtn" class="action-btn interact">✦ <span>INTERACT</span></button></div></div>
-<div class="toast" id="toast"></div><div class="mini-hint">WASD / ARROWS TO MOVE · E TO INTERACT</div>
-</section>
-<footer class="dock"><button class="selected" data-panel="map">⌖<small>WORLD</small></button><button data-panel="inventory">▣<small>INVENTORY</small></button><button data-panel="people">♧<small>PEOPLE</small></button><button data-panel="character">◉<small>CHARACTER</small></button><button data-panel="journal">▤<small>JOURNAL</small></button></footer>
+<div class="game-shell">
+<header class="topbar"><a class="brand" href="../"><span class="brand-mark">A</span><span>ABRAKA <b>LIFE</b><small>A WORLD OF OUR OWN</small></span></a><div class="top-status"><span class="day-chip">DAY <b id="day">01</b></span><span class="money-chip">₦ <b id="cash">12,500</b></span><span class="meter"><i>♥</i><b id="health">100</b></span><span class="meter"><i>⚡</i><b id="energy">82</b></span></div><button class="menu-button" id="menuBtn">☰</button></header>
+<main class="play-area"><canvas id="game" aria-label="Abraka Life top-down game world"></canvas>
+<div class="location-pill"><i></i><span id="locationName">DELTA STATE · ABRAKA</span></div>
+<section class="mission-card"><div class="eyebrow">YOUR STORY <b id="missionState">IN PROGRESS</b></div><h2 id="questTitle">A new day in Abraka</h2><p id="questText">Find your way around. Meet people, discover places and settle into campus life.</p><div class="progress-track"><span id="questProgress"></span></div></section>
+<div class="world-pill" id="worldLabel">PHYSICAL WORLD</div>
+<div class="interaction-hint" id="interactionHint">Move around to explore</div>
+<div class="touch-controls"><div class="joystick" id="pad"><div class="joystick-nub" id="nub"></div></div><div class="action-stack"><button class="world-button" id="spiritBtn">✧ <span>SPIRIT</span></button><button class="interact-button" id="interactBtn">✦ <span>INTERACT</span></button></div></div>
+<div class="toast" id="toast"></div><div class="keyboard-hint">WASD / ARROWS MOVE <span>·</span> E INTERACT <span>·</span> SHIFT RUN</div>
 </main>
-<div class="overlay" id="overlay"><section class="dialog"><button class="x" id="closeBtn">×</button><div class="dialog-tag" id="dialogTag">LOCATION</div><h2 id="dialogTitle">Abraka</h2><p id="dialogText"></p><div id="dialogBody"></div><div class="dialog-actions" id="dialogActions"></div></section></div>
-<script src="js/config.js"></script><script src="js/characters.js"></script><script src="js/world.js"></script><script src="js/ui.js"></script><script src="js/game.js"></script>
+<nav class="bottom-nav"><button class="active" data-panel="world"><b>⌖</b><small>WORLD</small></button><button data-panel="inventory"><b>▣</b><small>BAG</small></button><button data-panel="people"><b>♧</b><small>PEOPLE</small></button><button data-panel="character"><b>◉</b><small>PROFILE</small></button><button data-panel="journal"><b>▤</b><small>JOURNAL</small></button></nav>
+</div>
+<div class="modal-backdrop" id="overlay"><section class="modal"><button class="modal-close" id="closeBtn">×</button><div class="modal-kicker" id="dialogTag">LOCATION</div><h2 id="dialogTitle"></h2><p id="dialogText"></p><div id="dialogBody"></div><div class="modal-actions" id="dialogActions"></div></section></div>
+<script src="js/config.js"></script><script src="js/scenes.js"></script><script src="js/characters.js"></script><script src="js/render.js"></script><script src="js/systems.js"></script><script src="js/ui.js"></script><script src="js/engine.js"></script><script src="js/game.js"></script>
 </body></html>
