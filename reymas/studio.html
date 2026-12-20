@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reymas Website Studio | Playhouse</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#101114;--panel:#181a20;--panel2:#20232a;--line:#30333b;--text:#f2f2f4;--muted:#9297a1;--lime:#c9f36a;--green:#234b38}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px 'DM Sans',sans-serif}.top{height:68px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 24px;position:sticky;top:0;background:#101114ed;z-index:5}.brand{font:800 18px Manrope}.brand span{color:var(--lime)}.top-actions{display:flex;gap:10px;align-items:center}.button{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:10px 15px;border-radius:8px;font:600 12px 'DM Sans';cursor:pointer}.button.primary{background:var(--lime);color:#172014;border-color:var(--lime)}.layout{display:grid;grid-template-columns:310px minmax(0,1fr);min-height:calc(100vh - 68px)}aside{border-right:1px solid var(--line);padding:24px 18px}.eyebrow{font-size:10px;letter-spacing:1.5px;color:var(--muted);font-weight:700}.side-title{font:700 20px Manrope;margin:8px 0 5px}.side-copy{font-size:12px;color:var(--muted);line-height:1.6;margin:0 0 25px}.group{border-top:1px solid var(--line);padding:18px 0}.group h3{font:700 12px Manrope;margin:0 0 13px;color:#dce0e5}.field{display:block;margin:0 0 13px}.field label{display:block;font-size:11px;color:#b9bec7;margin-bottom:6px}.field input,.field textarea{width:100%;border:1px solid #373b44;background:#111318;color:#f4f4f5;border-radius:7px;padding:10px 11px;font:12px 'DM Sans';outline:none}.field textarea{min-height:76px;resize:vertical;line-height:1.5}.field input:focus,.field textarea:focus{border-color:var(--lime)}.status{font-size:11px;color:var(--muted);margin-top:12px;line-height:1.5}.main{min-width:0;padding:22px}.preview-head{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:14px}.preview-head h2{font:700 17px Manrope;margin:0}.preview-wrap{height:calc(100vh - 132px);min-height:560px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#f4f2eb}.preview-wrap iframe{width:100%;height:100%;border:0;background:#f4f2eb}.hint{font-size:11px;color:var(--muted)}.mobile .preview-wrap{max-width:420px;margin:0 auto;height:calc(100vh - 132px)}@media(max-width:850px){.layout{grid-template-columns:1fr}aside{border-right:0;border-bottom:1px solid var(--line);padding:20px}.main{padding:15px}.preview-wrap{height:68vh;min-height:480px}.top{padding:0 15px}.brand{font-size:15px}}@media(max-width:480px){.top-actions .button{padding:8px 10px}.top{height:60px}.layout{min-height:calc(100vh - 60px)}.preview-head h2{font-size:14px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="brand"><span>p.</span> Playhouse <span style="color:#777;font-weight:500">/ Reymas Studio</span></div><div class="top-actions"><button class="button" id="reset">Reset draft</button><button class="button primary" id="save">Save draft</button></div></header>
+<div class="layout">
+<aside>
+<div class="eyebrow">WEBSITE MANAGEMENT</div><div class="side-title">Reymas Studio</div><p class="side-copy">Edit the website content and preview your changes before sharing the concept.</p>
+<div class="group"><h3>Homepage introduction</h3>
+<div class="field"><label>Hero eyebrow</label><input data-key="eyebrow" value="A family for every life"></div>
+<div class="field"><label>Main headline</label><textarea data-key="headline">Every person deserves a life of dignity.</textarea></div>
+<div class="field"><label>Introduction</label><textarea data-key="intro">Reymas Family Foundation works towards a more compassionate and inclusive society, empowering people through education, healthcare, advocacy and support for vulnerable communities.</textarea></div>
+</div>
+<div class="group"><h3>Featured initiative</h3>
+<div class="field"><label>Initiative name</label><input data-key="initiative" value="Project LIMBS Freedom"></div>
+<div class="field"><label>Initiative description</label><textarea data-key="initiativeText">Mobility is more than movement. It can mean independence, confidence, participation and the freedom to shape one's own future.</textarea></div>
+</div>
+<div class="group"><h3>Contact details</h3>
+<div class="field"><label>Email address</label><input data-key="email" value="hello@reymasfamilyfoundation.org"></div>
+<div class="field"><label>Phone number</label><input data-key="phone" value="+234 805 466 3529"></div>
+<div class="field"><label>Location</label><input data-key="location" value="BENIN CITY, EDO STATE · NIGERIA"></div>
+</div>
+<div class="group"><h3>Publishing</h3><p class="status" id="status">Draft changes are stored in this browser only. They are not yet published to a shared website database.</p></div>
+</aside>
+<main class="main"><div class="preview-head"><h2>Live website preview</h2><div><button class="button" id="desktop">Desktop</button> <button class="button" id="mobile">Mobile</button> <a class="button" href="index.html" target="_blank" rel="noopener">Open website ↗</a></div></div><div class="preview-wrap" id="previewWrap"><iframe id="preview" title="Reymas website preview" src="index.html"></iframe></div></main>
+</div>
+<script>
+const fields=[...document.querySelectorAll('[data-key]')],frame=document.getElementById('preview'),status=document.getElementById('status');
+const defaults=Object.fromEntries(fields.map(el=>[el.dataset.key,el.value]));
+function collect(){return Object.fromEntries(fields.map(el=>[el.dataset.key,el.value]))}
+function load(){let data={...defaults};try{data={...data,...JSON.parse(localStorage.getItem('reymas_site_draft')||'{}')}}catch(e){}fields.forEach(el=>{el.value=data[el.dataset.key]??el.value});}
+function preview(){localStorage.setItem('reymas_site_draft',JSON.stringify(collect()));frame.contentWindow.location.reload();status.textContent='Preview updated. Remember to save your draft when you are satisfied.'}
+fields.forEach(el=>el.addEventListener('input',()=>{localStorage.setItem('reymas_site_draft',JSON.stringify(collect()));clearTimeout(window.previewTimer);window.previewTimer=setTimeout(()=>frame.contentWindow.location.reload(),450)}));
+document.getElementById('save').addEventListener('click',()=>{localStorage.setItem('reymas_site_draft',JSON.stringify(collect()));status.textContent='Draft saved on this browser at '+new Date().toLocaleTimeString()+'.'});
+document.getElementById('reset').addEventListener('click',()=>{if(!confirm('Reset all Reymas website edits in this browser?'))return;localStorage.removeItem('reymas_site_draft');fields.forEach(el=>el.value=defaults[el.dataset.key]);preview();status.textContent='Draft reset to the original website content.'});
+document.getElementById('desktop').addEventListener('click',()=>document.getElementById('previewWrap').classList.remove('mobile'));
+document.getElementById('mobile').addEventListener('click',()=>document.getElementById('previewWrap').classList.add('mobile'));
+load();frame.addEventListener('load',()=>{try{frame.contentWindow.location.reload()}catch(e){}});
+</script>
+</body></html>
