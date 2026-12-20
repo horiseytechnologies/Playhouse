@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#211b32"><title>Abraka Life · A Nigerian life simulator</title><link rel="stylesheet" href="style.css"></head>
+<body><main class="game">
+<header class="hud">
+  <div class="identity"><div class="portrait">👨🏾‍🎓</div><div><b id="playerName">Austin</b><small>ABRAKA RESIDENT · DAY 01</small><div class="energy"><span id="energyBar"></span></div></div></div>
+  <div class="wallet"><span>🪙</span><b id="cash">₦12,500</b></div>
+  <button class="round" id="phoneBtn" aria-label="Phone">📱</button>
+  <button class="round" id="mapBtn" aria-label="Map">🗺️</button>
+</header>
+<div class="world-wrap"><canvas id="world" aria-label="Abraka Life isometric world"></canvas>
+  <div class="location-pill" id="locationPill">📍 Abraka · Main Street</div>
+  <div class="mission"><div class="mission-kicker">YOUR FIRST DAY <span>●</span></div><b id="missionTitle">Find your feet</b><p id="missionText">Explore Abraka and visit the places around you.</p></div>
+  <div class="joystick" id="joystick"><div class="stick" id="stick"></div></div>
+  <button class="interact" id="interactBtn">Interact <span>↗</span></button>
+  <div class="hint" id="hint">Move with the joystick or arrow keys</div>
+</div>
+<nav class="bottom"><button class="active" data-tab="world">🌍<small>World</small></button><button data-tab="bag">🎒<small>Bag</small></button><button data-tab="people">👥<small>People</small></button><button data-tab="profile">👤<small>Profile</small></button></nav>
+</main>
+<section class="panel hidden" id="panel"><div class="panel-card"><button class="close" id="closePanel">×</button><div class="panel-art" id="panelArt">🏪</div><div class="panel-kicker" id="panelKicker">LOCATION</div><h2 id="panelTitle">Main Street</h2><p id="panelText"></p><div id="panelActions" class="actions"></div></div></section>
+<script src="game.js"></script></body></html>
